@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form Khóa học</title>
+</head>
+<body>
+<h2 th:text="${course.id == null ? 'Thêm mới khóa học' : 'Chỉnh sửa khóa học'}"></h2>
+
+<form th:action="@{${course.id == null ? '/courses/add' : '/courses/edit'}}"
+      th:object="${course}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Tên khóa học:</label>
+    <input type="text" th:field="*{courseName}"/>
+    <p th:if="${#fields.hasErrors('courseName')}" th:errors="*{courseName}" style="color:red"></p>
+
+    <label>Giảng viên:</label>
+    <input type="text" th:field="*{instructor}"/>
+    <p th:if="${#fields.hasErrors('instructor')}" th:errors="*{instructor}" style="color:red"></p>
+
+    <label>Thời lượng (giờ):</label>
+    <input type="number" th:field="*{duration}"/>
+    <p th:if="${#fields.hasErrors('duration')}" th:errors="*{duration}" style="color:red"></p>
+
+    <label>Thumbnail:</label>
+    <input type="text" th:field="*{thumbnail}"/>
+
+    <button type="submit">Lưu</button>
+</form>
+
+<a th:href="@{/courses}">Quay lại danh sách</a>
+</body>
+</html>
